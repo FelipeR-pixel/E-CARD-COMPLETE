@@ -1,0 +1,492 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --page: #080f1b;
+  --panel: #101c2b;
+  --card: #17283b;
+  --bar: #30465e;
+  --border: #2b435b;
+  --text: #e3eaf2;
+  --muted: #a8b9cd;
+  --mint: #51e5c1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+  min-height: 54px;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bar);
+  border: 1px solid #3b5874;
+}
+
+.brand {
+  color: var(--mint);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.header-code,
+.site-footer {
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+
+.layout {
+  width: min(1210px, 91%);
+  margin: 38px auto 64px;
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.62fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.window {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.window-bar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  background: #1b2b3d;
+  color: var(--muted);
+  font: 11px Consolas, monospace;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  display: block;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.profile-content {
+  min-height: 615px;
+  padding: 20px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  border: 1px solid var(--mint);
+  border-radius: 50%;
+}
+
+h1 {
+  max-width: 100%;
+  margin: 16px 0 8px;
+  text-align: center;
+  font: 700 21px/1.35 Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin: 0;
+  color: var(--mint);
+  font: 700 13px Consolas, monospace;
+  letter-spacing: .4px;
+}
+
+.company-logo {
+  width: 120px;
+  height: 54px;
+  margin: 25px 0 15px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.social-heading {
+  margin: 8px 0 13px;
+  color: var(--muted);
+  font: 11px Consolas, monospace;
+}
+
+.social-card {
+  width: 100%;
+  min-height: 49px;
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: border-color .2s, transform .2s;
+}
+
+.social-card:hover,
+.project-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.social-icon {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.github-icon,
+.github-large {
+  color: white;
+  background: #05080c;
+  border: 1px dashed var(--mint);
+}
+
+.linkedin-icon {
+  color: white;
+  background: #087db5;
+  font-family: Arial, sans-serif;
+}
+
+.whatsapp-icon {
+  color: white;
+  background: #16d65b;
+  font-size: 21px;
+}
+
+.gmail-icon {
+  color: #f6f6f6;
+  background: #182638;
+  border: 1px dashed var(--mint);
+}
+
+.social-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.social-info strong {
+  font-size: 12px;
+}
+
+.social-info small {
+  color: var(--mint);
+  font: 10px Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.projects-content {
+  padding: 17px 14px 20px;
+}
+
+.projects-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.github-large {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.projects-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.repo-label {
+  margin: 15px 0 10px;
+  color: var(--mint);
+  font: 11px Consolas, monospace;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-card {
+  min-height: 112px;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: border-color .2s, transform .2s;
+}
+
+.project-card strong {
+  font-size: 14px;
+}
+
+.project-card span {
+  color: var(--mint);
+  font: 10px/1.5 Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--bar);
+  border-top: 1px solid #3b5874;
+}
+
+@media (min-width: 1500px) {
+  .layout {
+    width: min(1210px, 91%);
+    margin-top: 40px;
+    gap: 24px;
+  }
+
+  .profile-content {
+    min-height: 615px;
+    padding: 20px 10px 16px;
+  }
+
+  .project-card {
+    min-height: 138px;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    width: min(94%, 520px);
+    margin: 12px auto 24px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .profile-content {
+    min-height: auto;
+    padding: 20px 12px 14px;
+  }
+
+  .profile-photo {
+    width: 144px;
+    height: 144px;
+  }
+
+  h1 {
+    max-width: 440px;
+    font-size: clamp(23px, 6vw, 31px);
+  }
+
+  .role {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .company-logo {
+    width: 190px;
+    height: 65px;
+    margin: 22px 0 12px;
+  }
+
+  .social-heading {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .social-card {
+    min-height: 70px;
+    padding: 9px;
+  }
+
+  .social-icon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+    font-size: 20px;
+  }
+
+  .social-info strong {
+    font-size: 14px;
+  }
+
+  .social-info small {
+    font-size: 10px;
+  }
+
+  .projects-content {
+    padding: 18px 14px 20px;
+  }
+
+  .projects-heading h2 {
+    font-size: 25px;
+  }
+
+  .github-large {
+    width: 54px;
+    height: 54px;
+  }
+
+  .repo-label {
+    margin: 20px 7px 12px;
+    font-size: 13px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-card {
+    min-height: 73px;
+    padding: 12px 13px;
+  }
+
+  .project-card strong {
+    font-size: 15px;
+  }
+
+  .project-card span {
+    font-size: 12px;
+  }
+
+  .site-header {
+    min-height: 53px;
+    padding: 0 18px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .layout {
+    width: 94%;
+    grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+    gap: 16px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 80px;
+  }
+
+  .profile-content {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .social-info small {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-code {
+    font-size: 9px;
+  }
+
+  .project-card span {
+    font-size: 10px;
+  }
+}
+
+
+/* Navegación superior y tarjeta editable de repositorio */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.pdf-link {
+  color: var(--mint);
+  text-decoration: none;
+  font: 12px Consolas, monospace;
+  border-bottom: 1px solid transparent;
+}
+
+.pdf-link:hover {
+  border-bottom-color: var(--mint);
+}
+
+.new-project {
+  border-style: dashed;
+  background: #142437;
+}
+
+@media (max-width: 760px) {
+  .header-actions {
+    gap: 10px;
+  }
+
+  .pdf-link {
+    font-size: 10px;
+  }
+
+  .header-code {
+    display: none;
+  }
+}
+
+
+/* Iconos originales proporcionados para las redes sociales */
+.social-icon-img {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+@media (min-width: 761px) {
+  .social-icon-img {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+}
